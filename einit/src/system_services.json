@@ -1,0 +1,12 @@
+{
+    "services": {
+        "Client": {
+          "packageId": "Client",
+          "runConfigurationId": "default"
+        },
+        "Server": {
+          "packageId": "Server",
+          "runConfigurationId": "default"
+        }
+    }
+}

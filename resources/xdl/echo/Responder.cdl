@@ -1,0 +1,12 @@
+/*
+ * © 2025 AO Kaspersky Lab
+ */
+
+/* Definition of the "echo.Responder" component. */
+
+component echo.Responder
+
+endpoints {
+    /* Declaration of a named implementation of the "echo.Pingable" interface. */
+    responder : echo.Pingable
+}

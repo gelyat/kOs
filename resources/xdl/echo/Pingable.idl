@@ -1,0 +1,12 @@
+/*
+ * © 2025 AO Kaspersky Lab
+ */
+
+/* Package with the "echo.Pingable" interface declaration. */
+
+package echo.Pingable
+
+interface {
+    /* Interface of the Ping method. */
+    Ping(in UInt32 value, out UInt32 result);
+}

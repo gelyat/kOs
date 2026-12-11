@@ -1,0 +1,40 @@
+name: KasperskyOS CI/CD
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-and-verify-kos:
+    runs-on: self-hosted
+    env:
+      KOS_ENV: /opt/KasperskyOS-Community-Edition-Qemu-arm64-2.0.0.179/common/set_env.sh
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure and build KasperskyOS image
+        run: |
+          source "$KOS_ENV"
+          rm -rf build
+          cmake -B build -D CMAKE_TOOLCHAIN_FILE="$KOSCEDIR/toolchain/share/toolchain-aarch64-kos.cmake"
+          cmake --build build
+
+      - name: Start KasperskyOS node in QEMU and run smoke test
+        run: |
+          source "$KOS_ENV"
+          timeout 45s cmake --build build --target sim > sim.log 2>&1 || true
+          tail -n 35 sim.log
+          grep -q "Hello I'm client" sim.log
+          grep -q "Hello I'm server" sim.log
+          grep -q "result = 807" sim.log
+
+      - name: Upload KPA packages and QEMU log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kos-echo-artifacts
+          path: |
+            build/**/*.kpa
+            sim.log

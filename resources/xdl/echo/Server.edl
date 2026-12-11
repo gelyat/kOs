@@ -1,0 +1,9 @@
+/*
+ * © 2025 AO Kaspersky Lab
+ */
+
+task class echo.Server
+
+components {
+    Server : echo.Responder
+}

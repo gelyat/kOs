@@ -1,0 +1,10 @@
+{
+    "packages": [
+        {
+            "name": "Client"
+        },
+        {
+            "name": "Server"
+        }
+    ]
+}

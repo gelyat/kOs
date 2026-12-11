@@ -1,0 +1,41 @@
+/*
+ * © 2026 AO Kaspersky Lab
+ */
+
+/* Solution security policy of the "ping" example. */
+
+/* Include the minimal_kos.psl necessary permissions to run base system services. */
+use minimal_kos._
+
+/* Include EDL files. */
+use EDL echo.Client
+use EDL echo.Server
+
+/* Responses are allowed */
+response {
+    grant()
+}
+
+/* Allows the ExecMgrEntity class task to run specific tasks. */
+execute src=kl.ExecMgrEntity {
+    match dst=echo.Client { grant () }
+    match dst=echo.Server { grant () }
+}
+
+/* Allows specified tasks to send requests to kl.core.Core. */
+request dst=kl.core.Core
+{
+    match src=echo.Client { grant () }
+    match src=echo.Server { grant () }
+}
+
+/* Allows specified tasks to send requests to kl.core.DCM. */
+request dst=kl.core.DCM {
+    match src=echo.Client { grant () }
+    match src=echo.Server { grant () }
+}
+
+/* Allows echo.Client task to send requests to echo.Server. */
+request dst=echo.Server {
+    match src=echo.Client { grant () }
+}
